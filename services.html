@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - Nexora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --text: #475569;
+            --accent: #f97316;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .navbar {
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        .hero-section {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(to bottom, #ffffff, #f1f5f9);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            z-index: 0;
+        }
+        
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(249, 115, 22, 0.1), rgba(37, 99, 235, 0.1));
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(37, 99, 235, 0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-icon i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            border: none;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+        }
+        
+        .card:hover .feature-icon {
+            transform: rotateY(180deg);
+            background: var(--primary);
+        }
+        
+        .card:hover .feature-icon i {
+            color: white;
+        }
+        
+        .service-img {
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .service-img:hover {
+            transform: scale(1.02);
+        }
+        
+        .process-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .cta-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2, .cta-section p {
+            color: white;
+        }
+        
+        .btn {
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        .btn-outline-primary {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        .btn-outline-light:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .footer {
+            padding: 4rem 0 2rem;
+            background: var(--dark);
+        }
+        
+        /* Service Tabs */
+        .service-tabs {
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 3rem;
+        }
+        
+        .service-tabs .nav-link {
+            color: var(--text);
+            font-weight: 500;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .service-tabs .nav-link.active {
+            color: var(--primary);
+            background: transparent;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .service-tabs .nav-link:hover {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 7rem 0 3rem;
+            }
+            
+            .display-4 {
+                font-size: 2.5rem;
+            }
+            
+            .service-tabs .nav-link {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-icon me-2">N</div>
+                <span class="fw-bold fs-4">Nexora</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="motivation.html">Motivation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="careers.html">Careers</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-primary" href="contact.html">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="text-center">
+                <h1 class="display-4 fw-bold mb-4">Our Services</h1>
+                <p class="lead text-muted mb-5 mx-auto" style="max-width: 700px;">
+                    Comprehensive solutions designed to elevate your business operations, accelerate growth, 
+                    and give you back the time to focus on what truly matters.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Tabs -->
+    <section class="py-5">
+        <div class="container">
+            <ul class="nav nav-pills service-tabs justify-content-center" id="servicesTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="executive-tab" data-bs-toggle="pill" data-bs-target="#executive" type="button" role="tab">
+                        Executive Assistant Services
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="marketing-tab" data-bs-toggle="pill" data-bs-target="#marketing" type="button" role="tab">
+                        Digital Marketing Services
+                    </button>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="servicesTabContent">
+                <!-- Executive Assistant Services -->
+                <div class="tab-pane fade show active" id="executive" role="tabpanel">
+                    <div class="row align-items-center mb-5">
+                        <div class="col-lg-6">
+                            <h2 class="display-5 fw-bold mb-4 section-title">Executive Assistant Services</h2>
+                            <p class="lead text-muted mb-4">
+                                Elite support that empowers executives to focus on strategic leadership while we handle the operational excellence.
+                            </p>
+                            <p class="lead text-muted mb-4">
+                                Our executive assistants are more than administrative support—they're strategic partners who understand the demands of leadership and proactively solve problems before they reach your desk. With expertise across industries and functions, they seamlessly integrate into your workflow to become an extension of your capabilities.
+                            </p>
+                            <div class="mt-4">
+                                <a href="contact.html" class="btn btn-primary me-3">Get Executive Support</a>
+                                <a href="#process" class="btn btn-outline-primary">How It Works</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <img src="public/professional-woman-working-at-modern-desk-with-lap.jpg" 
+                                 alt="Executive Assistant" class="img-fluid service-img">
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Calendar & Schedule Management</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Organize and maintain executive calendars</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Schedule meetings, appointments, and events</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Coordinate across time zones</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Optimize schedule efficiency</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Prevent double-booking and conflicts</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-comments"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Communication Management</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Handle emails, calls, and correspondence</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Act as liaison with stakeholders</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Draft professional communications</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Manage information flow</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Screen and prioritize communications</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Meeting & Event Coordination</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Prepare agendas and materials</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Take minutes and follow up</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Coordinate logistics for events</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Manage conference planning</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Handle venue selection and setup</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-plane"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Travel Planning & Logistics</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Book flights and accommodations</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Create detailed itineraries</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Handle travel documentation</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Organize staycations and retreats</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Manage expense reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Document & Information Management</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Prepare reports and presentations</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Maintain confidential files</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Organize digital documents</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Create information systems</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Implement knowledge management</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-tasks"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Project Assistance</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Support project management</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Track deadlines and deliverables</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Coordinate team communications</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Monitor project progress</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Prepare status reports</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Digital Marketing Services -->
+                <div class="tab-pane fade" id="marketing" role="tabpanel">
+                    <div class="row align-items-center mb-5">
+                        <div class="col-lg-6 order-lg-2">
+                            <h2 class="display-5 fw-bold mb-4 section-title">Digital Marketing Services</h2>
+                            <p class="lead text-muted mb-4">
+                                Strategic marketing solutions that drive growth, enhance brand visibility, and deliver measurable ROI.
+                            </p>
+                            <p class="text-muted">
+                                Our digital marketing experts combine creativity with data-driven strategies to help your business reach new heights in the digital landscape. From comprehensive campaigns to targeted initiatives, we develop customized solutions that align with your business objectives and target audience.
+                            </p>
+                            <div class="mt-4">
+                                <a href="contact.html" class="btn btn-primary me-3">Get Marketing Support</a>
+                                <a href="#process" class="btn btn-outline-primary">How It Works</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 order-lg-1">
+                            <img src="public/marketing-team-analyzing-data-on-multiple-screens-.jpg" 
+                                 alt="Digital Marketing" class="img-fluid service-img">
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-globe"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Website Development & Maintenance</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Custom website design and development</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Responsive and mobile-optimized sites</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Ongoing maintenance and updates</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Performance optimization</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Security monitoring and enhancements</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Search Engine Optimization</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Keyword research and strategy</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> On-page and technical SEO</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Content optimization</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Local SEO for businesses</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Performance tracking and reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-share-alt"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Social Media Marketing</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Social media strategy development</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Content creation and curation</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Community management</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Social advertising campaigns</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Influencer partnership coordination</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-bullhorn"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Pay-Per-Click Advertising</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Google Ads campaign management</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Social media advertising</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Landing page optimization</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> ROI tracking and reporting</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> A/B testing and optimization</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Email Marketing</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Email campaign design and setup</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Automated drip sequences</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> List segmentation and targeting</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Performance analytics</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Newsletter creation and distribution</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body p-4 text-center">
+                                    <div class="feature-icon mx-auto">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <h5 class="card-title fw-bold mb-3">Analytics & Reporting</h5>
+                                    <ul class="list-unstyled text-muted text-start">
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Comprehensive performance tracking</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Custom dashboard creation</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> Monthly strategy reports</li>
+                                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i> ROI measurement and optimization</li>
+                                        <li class="mb-0"><i class="fas fa-check-circle text-primary me-2"></i> Competitor analysis and benchmarking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="process" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-4 section-title">Our Process</h2>
+                <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                    A streamlined approach to delivering exceptional results and maximizing value for your business
+                </p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                        <div class="process-number">1</div>
+                        <h5 class="fw-bold mb-3">Discovery & Consultation</h5>
+                        <p class="text-muted">We conduct an in-depth analysis of your business needs, goals, and challenges to create a tailored strategy that aligns with your vision.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                        <div class="process-number">2</div>
+                        <h5 class="fw-bold mb-3">Customized Strategy</h5>
+                        <p class="text-muted">Our experts develop a comprehensive plan with clear objectives, timelines, and KPIs to ensure measurable results and ROI.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                        <div class="process-number">3</div>
+                        <h5 class="fw-bold mb-3">Seamless Implementation</h5>
+                        <p class="text-muted">We execute the plan with precision, keeping you informed throughout the process and adapting as needed to ensure success.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4 bg-white rounded shadow-sm h-100">
+                        <div class="process-number">4</div>
+                        <h5 class="fw-bold mb-3">Optimization & Growth</h5>
+                        <p class="text-muted">We continuously monitor performance, analyze results, and refine our approach to drive ongoing improvement and sustainable growth.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="display-5 fw-bold mb-4">Ready to Transform Your Business?</h2>
+                <p class="lead mb-4 mx-auto" style="max-width: 600px;">
+                    Let's discuss how our services can help you achieve your goals, save time, and accelerate your success.
+                </p>
+                <a href="contact.html" class="btn btn-light btn-lg me-3">Get Started Today</a>
+                <a href="about.html" class="btn btn-outline-light btn-lg">Learn More About Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="logo-icon me-2">N</div>
+                        <span class="fw-bold fs-5 text-white">Nexora</span>
+                    </div>
+                    <p class="text-light mb-3">Contact us at:</p>
+                    <p class="text-light mb-3"><a href="tel:+1234567890" class="text-light text-decoration-underline">(123) 456-7890</a></p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">About</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-light text-decoration-none">Company</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Pricing</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-light text-decoration-none">Leadership</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Join Corporate</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">News</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Solutions</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="services.html" class="text-light text-decoration-none">Executive Assistant</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Client Portal</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-light text-decoration-none">Digital Marketing</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-light text-decoration-none">Website Development</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Resources</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Blog</a></li>
+                        <li class="mb-2"><a href="index.html#testimonials" class="text-light text-decoration-none">Testimonials</a></li>
+                        <li class="mb-2"><a href="motivation.html" class="text-light text-decoration-none">Art of Delegation</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-light text-decoration-none">How It Works</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Assistants</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="careers.html#open-positions" class="text-light text-decoration-none">Open Positions</a></li>
+                        <li class="mb-2"><a href="careers.html#benefits" class="text-light text-decoration-none">Benefits</a></li>
+                        <li class="mb-2"><a href="careers.html" class="text-light text-decoration-none">Life at Nexora</a></li>
+                        <li class="mb-2"><a href="careers.html" class="text-light text-decoration-none">Career Development</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Office Locations</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-light">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light mb-0">&copy; 2025 Nexora LLC</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-4">Terms and Conditions</a>
+                    <a href="#" class="text-light text-decoration-none">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

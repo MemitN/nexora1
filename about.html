@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Nexora</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --text: #475569;
+            --accent: #f97316;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .navbar {
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        .hero-section {
+            padding: 8rem 0 6rem;
+            background: linear-gradient(to bottom, #ffffff, #f1f5f9);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            z-index: 0;
+        }
+        
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(249, 115, 22, 0.1), rgba(37, 99, 235, 0.1));
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .btn {
+            border-radius: 8px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        .btn-outline-primary {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+        
+        .section-padding {
+            padding: 6rem 0;
+        }
+        
+        .img-shadow {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+        
+        .img-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .value-item {
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .value-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .value-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .team-img {
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .team-img:hover {
+            transform: scale(1.03);
+        }
+        
+        .benefit-item {
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .benefit-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .cta-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-section h2, .cta-section p {
+            color: white;
+        }
+        
+        .footer {
+            padding: 4rem 0 2rem;
+            background: var(--dark);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 7rem 0 4rem;
+            }
+            
+            .display-4 {
+                font-size: 2.5rem;
+            }
+            
+            .section-padding {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <div class="logo-icon me-2">N</div>
+                <span class="fw-bold fs-4">Nexora</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="motivation.html">Motivation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="careers.html">Careers</a>
+                    </li>
+                    <li class="nav-item ms-3">
+                        <a class="btn btn-primary" href="contact.html">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="display-4 fw-bold mb-4">About Nexora</h1>
+                        <p class="lead mb-4 text-muted">Next-level executive and marketing synergy that transforms how businesses operate and grow.</p>
+                        <p class="lead text-muted mb-4">We believe that exceptional leadership deserves exceptional support. That's why we've created a unique fusion of elite executive assistance and cutting-edge digital marketing services, designed to help visionary leaders maximize their impact and accelerate growth.</p>
+                        <a href="contact.html" class="btn btn-primary btn-lg">Work With Us</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <img src="public/business-executive-in-meeting-room-presenting-to-t.jpg" 
+                                 alt="Nexora team collaboration" class="img-fluid img-shadow">
+                        </div>
+                        <div class="col-6">
+                            <img src="public/professional-woman-working-at-modern-desk-with-lap.jpg" 
+                                 alt="Professional workspace" class="img-fluid img-shadow mt-5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <img src="public/marketing-team-analyzing-data-on-multiple-screens-.jpg" 
+                         alt="Strategic planning and analysis" class="img-fluid img-shadow">
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <h2 class="display-5 fw-bold mb-4 section-title">Our Mission</h2>
+                    <p class="lead text-muted mb-4">
+                        To empower executives and entrepreneurs by providing world-class support that enables them to focus on what they do best—leading, innovating, and growing their businesses.
+                    </p>
+                    <p class="lead text-muted mb-4">
+                        We understand that time is your most valuable asset. Our integrated approach combines strategic executive support with data-driven marketing solutions, creating a seamless experience that drives both operational efficiency and business growth.
+                    </p>
+                    <p class="lead text-muted mb-4">
+                        Founded in 2010, Nexora has evolved from a traditional executive assistance provider to a comprehensive business support partner. We've helped over 500 clients across 15 countries achieve their goals through our unique blend of services.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-4 section-title">Our Values</h2>
+                <p class="lead text-muted">The principles that guide everything we do</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="value-item">
+                        <h3 class="value-title">Trust & Confidentiality</h3>
+                        <p class="text-muted">Your business information is sacred. We maintain the highest standards of confidentiality and security, ensuring that your sensitive data and business strategies remain protected at all times.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-item">
+                        <h3 class="value-title">Excellence & Innovation</h3>
+                        <p class="text-muted">We continuously evolve our methods and technologies to deliver exceptional results. Our team stays ahead of industry trends to provide cutting-edge solutions that give you a competitive advantage.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-item">
+                        <h3 class="value-title">Partnership & Growth</h3>
+                        <p class="text-muted">Your success is our success. We're invested in your long-term growth and achievement, working as an extension of your team to help you reach your most ambitious business objectives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold mb-4 section-title">Our Approach</h2>
+                <p class="lead text-muted">Experience, expertise, and dedication to your success</p>
+            </div>
+            
+            <div class="row g-4 mb-5">
+                <div class="col-md-6 col-lg-3">
+                    <img src="public/professional-headshot-of-confident-business-execut.jpg" 
+                         alt="Executive team member" class="img-fluid team-img">
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <img src="public/professional-headshot-of-marketing-director-smilin.jpg" 
+                         alt="Marketing specialist" class="img-fluid team-img">
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <img src="public/professional-headshot-of-successful-entrepreneur.jpg" 
+                         alt="Business strategist" class="img-fluid team-img">
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <img src="public/person-organizing-calendar-and-schedule-on-tablet-.jpg" 
+                         alt="Executive assistant at work" class="img-fluid team-img">
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="benefit-item">
+                        <h4 class="benefit-title">Proven Expertise</h4>
+                        <p class="text-muted">Our team consists of seasoned professionals with extensive experience in executive support and digital marketing across various industries. Each team member undergoes a rigorous selection process and continuous training to maintain our high standards.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4 class="benefit-title">Integrated Solutions</h4>
+                        <p class="text-muted">Unlike traditional service providers, we offer a unique combination of executive assistance and marketing expertise under one roof. This integrated approach eliminates coordination challenges and ensures seamless communication between all aspects of your support team.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="benefit-item">
+                        <h4 class="benefit-title">Measurable Results</h4>
+                        <p class="text-muted">We believe in transparency and accountability. Every service we provide is designed to deliver measurable, quantifiable results. Our clients enjoy detailed reporting and regular performance reviews to ensure we're consistently meeting and exceeding expectations.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4 class="benefit-title">Personalized Approach</h4>
+                        <p class="text-muted">We understand that every business is unique. Our solutions are tailored to your specific needs, goals, and industry requirements. From the initial consultation to ongoing support, we take the time to understand your business deeply and create customized strategies that drive real results.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="display-5 fw-bold mb-4">Ready to Experience the Nexora Difference?</h2>
+                <p class="lead mb-4">
+                    Join the growing community of successful executives who trust Nexora for their most important business needs.
+                </p>
+                <a href="contact.html" class="btn btn-light btn-lg me-3">Get Started Today</a>
+                <a href="services.html" class="btn btn-outline-light btn-lg">Explore Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="logo-icon me-2">N</div>
+                        <span class="fw-bold fs-5 text-white">Nexora</span>
+                    </div>
+                    <p class="text-light mb-3">Contact us at:</p>
+                    <p class="text-light mb-3"><a href="tel:+1234567890" class="text-light text-decoration-underline">(123) 456-7890</a></p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-light fs-5"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-light fs-5"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">About</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-light text-decoration-none">Company</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Pricing</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-light text-decoration-none">Leadership</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Join Corporate</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">News</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Security</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Solutions</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="services.html" class="text-light text-decoration-none">Executive Assistant</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Client Portal</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-light text-decoration-none">Digital Marketing</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-light text-decoration-none">Website Development</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Resources</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Blog</a></li>
+                        <li class="mb-2"><a href="index.html#testimonials" class="text-light text-decoration-none">Testimonials</a></li>
+                        <li class="mb-2"><a href="motivation.html" class="text-light text-decoration-none">Art of Delegation</a></li>
+                        <li class="mb-2"><a href="services.html" class="text-light text-decoration-none">How It Works</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 text-white">Assistants</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="careers.html#open-positions" class="text-light text-decoration-none">Open Positions</a></li>
+                        <li class="mb-2"><a href="careers.html#benefits" class="text-light text-decoration-none">Benefits</a></li>
+                        <li class="mb-2"><a href="careers.html" class="text-light text-decoration-none">Life at Nexora</a></li>
+                        <li class="mb-2"><a href="careers.html" class="text-light text-decoration-none">Career Development</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-light text-decoration-none">Office Locations</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 border-light">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-light mb-0">&copy; 2025 Nexora LLC</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-4">Terms and Conditions</a>
+                    <a href="#" class="text-light text-decoration-none">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
